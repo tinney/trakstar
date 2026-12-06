@@ -25,10 +25,9 @@ module Trakstar
           end
 
           if (results = json["objects"])
-            total = json.dig("meta", "total")
             current_count = offset + results.count
 
-            if total > current_count
+            if more_pages?(json, current_count, results.count)
               results += get_all(resource, offset: current_count, query_params: query_params)
             end
 
@@ -69,7 +68,7 @@ module Trakstar
           response = http.request(req)
 
           if response.code == "201"
-            json = JSON.parse(response.body)
+            json = parse_body(response.body)
             json["objects"] || json
           else
             raise Trakstar::Error, "Error creating #{resource}: #{response.body}"
@@ -115,6 +114,25 @@ module Trakstar
       end
 
       private
+
+      # The /reviews endpoint reports meta.total as the size of the page it
+      # just returned rather than the real total, which would stop pagination
+      # after one page. A full page therefore also means "keep going", and a
+      # short or empty page is what actually ends pagination.
+      def more_pages?(json, current_count, page_count)
+        return false if page_count.zero?
+        return true if page_count == LIMIT
+
+        total = json.dig("meta", "total")
+        !total.nil? && total > current_count
+      end
+
+      # Some endpoints (notably POST /openings) answer with a success code and
+      # an empty body, which JSON.parse would reject.
+      def parse_body(body)
+        return {} if body.nil? || body.strip.empty?
+        JSON.parse(body)
+      end
 
       def log_request(method, uri, attributes = nil)
         return unless Trakstar.config.debug

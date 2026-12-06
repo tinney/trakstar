@@ -1,0 +1,41 @@
+---
+# Hand written from the documented request/response for POST /openings.
+# Not recorded against the live API, because creating an opening would add a
+# real opening to the Trakstar account. The matching test is disabled
+# (xtest_opening_can_be_created) until someone records this for real.
+http_interactions:
+- request:
+    method: post
+    uri: https://api.recruiterbox.com/v2/openings/
+    body:
+      encoding: UTF-8
+      string: '{"title":"Executive Assistant"}'
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+      Host:
+      - api.recruiterbox.com
+      Authorization:
+      - Basic <REDACTED>
+      Content-Type:
+      - application/json; charset=UTF-8
+  response:
+    status:
+      code: 201
+      message: Created
+    headers:
+      Content-Type:
+      - application/json
+      Connection:
+      - keep-alive
+      Server:
+      - nginx
+    body:
+      encoding: UTF-8
+      string: '{"id":678305,"title":"Executive Assistant","description":null,"team":null,"state":"Draft","position_type":null,"is_remote_allowed":false,"location":null,"is_private":false,"hosted_url":null,"application_email":null,"is_archived":false,"created_date":1472804002,"modified_date":1472804002}'
+  recorded_at: Fri, 05 Dec 2026 00:00:00 GMT
+recorded_with: VCR 6.3.1

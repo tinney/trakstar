@@ -1,0 +1,51 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.recruiterbox.com/v2/reviews/?candidate_id=21812924&limit=100&offset=0
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+      Host:
+      - api.recruiterbox.com
+      Authorization:
+      - Basic <REDACTED>
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Sun, 06 Dec 2026 01:47:29 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Server:
+      - nginx
+      Vary:
+      - Accept-Encoding
+      X-Frame-Options:
+      - SAMEORIGIN
+    body:
+      encoding: UTF-8
+      string: '{"meta":{"offset":0,"limit":100,"total":3},"objects":[{"id":883256,"candidate":{"id":21812924},"reviewers":[{"id":267590,"name":"Roseanne
+        Ernser","email":"elida.schimmel@balistreri.net"}],"requested_by":{"id":261122,"name":"Sen.
+        Margurite Abernathy","email":"lenard@bernier.io"},"comments":[],"submitted_reviews":[{"feedback_text":"Pariatur
+        excepturi magni facilis.","rating":2,"submitted_by":{"id":267590,"name":"Keren
+        Jakubowski","email":"margaretta@ledner.io"},"date_created":2276810251,"date_modified":8697655521}],"date_created":6609190217},{"id":901185,"candidate":{"id":21812924},"reviewers":[{"id":267541,"name":"Joannie
+        Runolfsdottir","email":"frederica_cremin@moen.name"}],"requested_by":{"id":267542,"name":"Fr.
+        Taylor Nader","email":"gabriella.schaden@dibbert-marquardt.name"},"comments":[],"submitted_reviews":[],"date_created":9827951543},{"id":913194,"candidate":{"id":21812924},"reviewers":[{"id":267542,"name":"Zona
+        Monahan PhD","email":"jefferey@bashirian.biz"}],"requested_by":{"id":267542,"name":"Aurora
+        Walsh","email":"clint@schneider.net"},"comments":[],"submitted_reviews":[],"date_created":3388947305}]}'
+  recorded_at: Sun, 06 Dec 2026 01:47:29 GMT
+recorded_with: VCR 6.2.0

@@ -67,7 +67,28 @@ Trakstar.openings
 
 # Get a specific opening by ID
 Trakstar.opening(id)
+
+# Create a new opening (only :title is required)
+Trakstar.create_opening(
+  title: 'Senior Software Consultant',
+  description: 'Consulting work',
+  team: 'Delivery',
+  position_type: 'full_time', # contract, full_time, or part_time
+  is_remote_allowed: true,
+  is_private: false,
+  application_email: 'jobs@example.com',
+  location: {city: 'Columbus', state: 'OH', zipcode: '43004', country: 'USA'}
+)
 ```
+
+Notes on `create_opening`:
+
+- The create endpoint names the remote flag `is_allowed_remote`, while reads
+  return `is_remote_allowed`. Either spelling is accepted and translated.
+- `stages`, `application_form_fields`, `additional_fields` and `tags` are not
+  writable and are ignored.
+- The API may answer with an empty body, in which case the returned `Opening`
+  has no `api_id` and its attributes are `nil`.
 
 Opening objects expose fields from the Trakstar Hire Opening Object, including:
 
@@ -140,31 +161,97 @@ Trakstar.interview(id)
 # Get all reviews (optionally filter by candidate_id)
 Trakstar.reviews
 Trakstar.reviews(candidate_id)
+
+# Get a specific review by ID
+Trakstar.review(id)
 ```
+
+Review objects expose `api_id`, `candidate_id`, `reviewer_email`,
+`reviewer_emails`, `requested_by_email`, `comment`, `is_private`, `created_at`,
+and `submitted_reviews`.
+
+`submitted_reviews` is an array of the reviews people actually submitted, each
+with `rating` (-2 to +2), `feedback_text`, `submitted_by_id`,
+`submitted_by_name`, `submitted_by_email`, `created_at`, and `updated_at`:
+
+```ruby
+review = Trakstar.review(883256)
+review.submitted_reviews.first.rating        # => 2
+review.submitted_reviews.first.feedback_text # => "Strong hire"
+```
+
+`review.feedback` is kept as an alias for `submitted_reviews`. The API has
+never returned a `feedback` key on reviews.
 
 ## Evaluations
 
 ```ruby
-# Get all evaluations for a candidate
+# Get all evaluations (optionally filter by candidate and/or interview)
+Trakstar.evaluations
 Trakstar.evaluations(candidate_id)
+Trakstar.evaluations(candidate_id, interview_id: interview_id)
+Trakstar.evaluations(interview_id: interview_id)
 
-# Get a specific evaluation by ID
-Trakstar.evaluation(id)
+# Get a single evaluation
+Trakstar.evaluation(candidate_id: candidate_id, interview_id: interview_id)
 ```
+
+Evaluations carry no ID of their own, so a single evaluation is addressed by
+the candidate and the interview it belongs to.
 
 ## Messages
 
 ```ruby
-# Get all messages for a candidate
+# Get all messages (optionally filter by candidate_id)
+Trakstar.messages
 Trakstar.messages(candidate_id)
+
+# Get every message in one conversation thread
+Trakstar.message(id)
 ```
+
+`Trakstar.message(id)` returns an **array** of messages, because the API
+resource is a conversation thread rather than a single message. Each `Message`
+exposes `api_id` (the thread ID), `candidate_id`, `subject`, `body`,
+`sender_email`, `sender_name`, `is_private`, and `created_at`.
 
 ## Notes
 
 ```ruby
-# Get all notes for a candidate
+# Get all notes (optionally filter by candidate_id)
+Trakstar.notes
 Trakstar.notes(candidate_id)
+
+# Get a specific note by ID
+Trakstar.note(id)
 ```
+
+## To-dos
+
+```ruby
+# Get all to-dos (optionally filter by candidate_id)
+Trakstar.todos
+Trakstar.todos(candidate_id)
+
+# Get a specific to-do by ID
+Trakstar.todo(id)
+```
+
+A to-do is a conversation thread attached to a candidate. Each `Todo` exposes
+`api_id`, `candidate_id`, `is_done`, `is_private`, `assigned_to_emails`,
+`assigned_to_names`, and the first message's `subject`, `body`, `sender_email`,
+`sender_name` and `sent_at`, plus `messages` for the whole thread:
+
+```ruby
+todo = Trakstar.todo(407053)
+todo.is_done              # => true
+todo.assigned_to_emails   # => ["recruiter@example.com"]
+todo.messages.first.body
+```
+
+Note that the published "To-do object" documentation lists `title`, `date_due`
+and `comments`. The API does not return those fields; the shape above is what
+it actually sends.
 
 ## License
 

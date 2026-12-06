@@ -8,7 +8,7 @@ Gem::Specification.new do |spec|
   spec.authors = ["Dustin Tinney"]
   spec.email = ["tinney@gmail.com"]
 
-  spec.summary = "Readonly Trakstar API Wrapper"
+  spec.summary = "Trakstar Hire (Recruiterbox) API wrapper"
   spec.homepage = "https://github.com/tinney/trakstar"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.0.0"

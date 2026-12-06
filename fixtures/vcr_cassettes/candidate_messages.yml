@@ -1,0 +1,49 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.recruiterbox.com/v2/candidate_messages/?candidate_id=72698444&limit=100&offset=0
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+      Host:
+      - api.recruiterbox.com
+      Authorization:
+      - Basic <REDACTED>
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Sun, 06 Dec 2026 01:44:05 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Server:
+      - nginx
+      Vary:
+      - Accept-Encoding
+      X-Frame-Options:
+      - SAMEORIGIN
+    body:
+      encoding: UTF-8
+      string: '{"meta":{"offset":0,"limit":100,"total":2},"objects":[{"id":87508755,"candidate":{"id":72698444},"recipients":[{"name":"Kent
+        Reilly","email":"jude_green@terry-brown.biz"},{"name":"Prof. Woodrow Kuphal","email":"alton@barton.com"}],"is_private":false,"messages":[{"id":102359394,"sender":{"name":"Delana
+        Daugherty","email":"lonny_hills@streich.net"},"subject":"Adipisci numquam
+        amet ratione.","body":"Quae totam architecto nam.","date":2245258699}]},{"id":87442680,"candidate":{"id":72698444},"recipients":[{"name":"Erminia
+        Bins","email":"julio.beatty@gutkowski.io"},{"name":"Samatha Hudson","email":"merrill_adams@kertzmann.org"}],"is_private":true,"messages":[{"id":102289407,"sender":{"name":"Bao
+        Gutmann","email":"garnett@padberg.biz"},"subject":"Rerum occaecati amet totam.","body":"Dolor
+        omnis quam voluptatem.","date":7752131621}]}]}'
+  recorded_at: Sun, 06 Dec 2026 01:44:05 GMT
+recorded_with: VCR 6.2.0

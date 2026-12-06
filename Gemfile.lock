@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    trakstar (2.4.0)
+    trakstar (3.0.0)
 
 GEM
   remote: https://rubygems.org/
