@@ -18,6 +18,11 @@ jobs:
       - name: Install Ruby and gems
         uses: ruby/setup-ruby@v1
         with:
+          # Track the latest 3.3.x rather than the exact patch in .tool-versions.
+          # Newer runner images only ship the latest patch of each series, so a
+          # pinned 3.3.9 fails with "Unavailable version 3.3.9 for ruby on
+          # ubuntu-26.04". Local tooling still reads .tool-versions.
+          ruby-version: "3.3"
           bundler-cache: true
       - name: Run the default task
         run: TEST_MODE=true bundle exec rake

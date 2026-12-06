@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-05
+
+### Fixed
+- Populate `Candidate#state_metadata` from the candidate detail endpoint. It exposes the `reason` and `explanation` Trakstar records when a candidate is moved into an end state (rejected, hired, withdrawn, declined_offer). The accessor was already declared but never assigned, so it always returned `nil`.
+- Candidate and opening `state` is no longer faked when recording fixtures. It is an enum rather than PII, and running it through `Faker::Address.state` is what left the candidate cassette claiming `"state":"Missouri"`. The free-text `reason`/`explanation` keys stay scrubbed by the default String filter.
+
 ## [3.0.0] - 2026-12-05
 
 The gem now covers every documented Trakstar Hire v2 endpoint.
