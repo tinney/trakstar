@@ -52,4 +52,72 @@ class OpeningsTest < Minitest::Test
       assert_equal false, application_form_field.is_disabled
     end
   end
+
+  def test_format_attributes_for_api_only_sends_creatable_attributes
+    attrs = Trakstar::Api::Openings.format_attributes_for_api(
+      title: "Senior Software Consultant",
+      description: "Consulting work",
+      team: "Delivery",
+      position_type: "full_time",
+      is_private: false,
+      application_email: "jobs@example.com",
+      not_a_real_field: "dropped"
+    )
+
+    assert_equal "Senior Software Consultant", attrs[:title]
+    assert_equal "Consulting work", attrs[:description]
+    assert_equal "Delivery", attrs[:team]
+    assert_equal "full_time", attrs[:position_type]
+    assert_equal false, attrs[:is_private]
+    assert_equal "jobs@example.com", attrs[:application_email]
+    refute attrs.key?(:not_a_real_field)
+  end
+
+  # The create endpoint spells this is_allowed_remote, while reads return
+  # is_remote_allowed. Callers may use either.
+  def test_format_attributes_for_api_translates_the_remote_flag
+    assert_equal(
+      {is_allowed_remote: true},
+      Trakstar::Api::Openings.format_attributes_for_api(is_remote_allowed: true)
+    )
+
+    assert_equal(
+      {is_allowed_remote: false},
+      Trakstar::Api::Openings.format_attributes_for_api(is_allowed_remote: false)
+    )
+  end
+
+  def test_format_attributes_for_api_nests_location
+    attrs = Trakstar::Api::Openings.format_attributes_for_api(
+      title: "Engineer",
+      location: {city: "Columbus", state: "OH", zipcode: "43004", country: "USA", bogus: "dropped"}
+    )
+
+    assert_equal(
+      {city: "Columbus", state: "OH", zipcode: "43004", country: "USA"},
+      attrs[:location]
+    )
+  end
+
+  # POST /openings is documented to answer 201 with an empty body, so set!
+  # must not install a sync that would GET /openings/ for a nil id.
+  def test_set_does_not_install_sync_without_an_api_id
+    opening = Trakstar::Api::Openings.set!(Trakstar::Opening.new, {})
+
+    assert_nil opening.api_id
+    assert_nil opening.sync
+    assert_nil opening.title
+  end
+
+  # Not recorded against the live API: creating an opening would add a real
+  # opening to the Trakstar account. Remove the x prefix once recorded.
+  def xtest_opening_can_be_created
+    VCR.use_cassette("create_opening") do
+      Trakstar.config(api_token: ENV["TRAKSTAR_API_KEY"])
+      opening = Trakstar.create_opening(title: "Executive Assistant")
+
+      assert_equal 678305, opening.api_id
+      assert_equal "Executive Assistant", opening.title
+    end
+  end
 end

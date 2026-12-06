@@ -1,0 +1,48 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.recruiterbox.com/v2/todos/407053
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+      Host:
+      - api.recruiterbox.com
+      Authorization:
+      - Basic <REDACTED>
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Sun, 06 Dec 2026 01:43:52 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Server:
+      - nginx
+      Vary:
+      - Accept-Encoding
+      X-Frame-Options:
+      - SAMEORIGIN
+    body:
+      encoding: UTF-8
+      string: '{"id":407053,"candidate":{"id":22325937},"assigned_to":[{"name":"Buford
+        Hackett","email":"aldo@jacobson.org"}],"is_private":true,"messages":[{"id":25301830,"sender":{"name":"Arnold
+        Gleichner","email":"luke@beer.net"},"subject":"Perspiciatis minima sit reiciendis.","body":"Quia
+        suscipit voluptatem aut.","date":1027566182,"attachments":[]},{"id":25390727,"sender":{"name":"Alfonso
+        Berge","email":"catrice@hermann-bartell.net"},"subject":"Et quia aut eius.","body":"Nihil
+        nesciunt quod corrupti.","date":9706593988,"attachments":[]}],"is_done":true}'
+  recorded_at: Sun, 06 Dec 2026 01:43:52 GMT
+recorded_with: VCR 6.2.0

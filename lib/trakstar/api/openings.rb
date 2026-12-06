@@ -42,6 +42,51 @@ module Trakstar
         end
       end
 
+      # Only :title is required by the API.
+      CREATABLE_ATTRIBUTES = [
+        :title,
+        :description,
+        :team,
+        :position_type,
+        :is_private,
+        :hosted_url,
+        :application_email,
+        :is_archived
+      ].freeze
+
+      LOCATION_ATTRIBUTES = [:city, :state, :zipcode, :country].freeze
+
+      def self.create(attributes)
+        data = Http.post("/openings/", format_attributes_for_api(attributes))
+
+        Opening.new.tap do |opening|
+          set!(opening, data)
+        end
+      end
+
+      def self.format_attributes_for_api(attributes)
+        source = attributes.dup
+        attrs = {}
+
+        CREATABLE_ATTRIBUTES.each do |key|
+          attrs[key] = source.delete(key) if source.key?(key)
+        end
+
+        # The create endpoint names this field is_allowed_remote, while reads
+        # return is_remote_allowed. Accept either spelling from callers.
+        [:is_allowed_remote, :is_remote_allowed].each do |key|
+          attrs[:is_allowed_remote] = source.delete(key) if source.key?(key)
+        end
+
+        if (location = source.delete(:location))
+          attrs[:location] = LOCATION_ATTRIBUTES.each_with_object({}) do |key, result|
+            result[key] = location[key] if location.key?(key)
+          end
+        end
+
+        attrs
+      end
+
       def self.set!(opening, data)
         opening.tap do |opening|
           opening.api_id = data["id"]
@@ -79,7 +124,10 @@ module Trakstar
             opening.additional_fields = build_additional_fields(data["additional_fields"])
           end
 
-          opening.sync = -> { sync(opening) }
+          # Without an api_id a sync would GET /openings/, so only wire it up
+          # when there is something to fetch. POST /openings can answer with an
+          # empty body.
+          opening.sync = -> { sync(opening) } if opening.api_id
         end
       end
 

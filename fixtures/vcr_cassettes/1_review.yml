@@ -1,0 +1,47 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.recruiterbox.com/v2/reviews/883256
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+      Host:
+      - api.recruiterbox.com
+      Authorization:
+      - Basic <REDACTED>
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Sun, 06 Dec 2026 01:43:54 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Server:
+      - nginx
+      Vary:
+      - Accept-Encoding
+      X-Frame-Options:
+      - SAMEORIGIN
+    body:
+      encoding: UTF-8
+      string: '{"id":883256,"candidate":{"id":21812924},"reviewers":[{"id":267590,"name":"Cruz
+        Stark","email":"lachelle.leuschke@hand.com"}],"requested_by":{"id":261122,"name":"Delmer
+        Green","email":"eugena_veum@hintz.org"},"comments":[],"submitted_reviews":[{"feedback_text":"Asperiores
+        sunt voluptas architecto.","rating":2,"submitted_by":{"id":267590,"name":"Angelia
+        Crist","email":"jerrold_ortiz@daugherty-legros.biz"},"date_created":8963380856,"date_modified":6478737602}],"date_created":5408496174}'
+  recorded_at: Sun, 06 Dec 2026 01:43:54 GMT
+recorded_with: VCR 6.2.0

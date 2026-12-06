@@ -12,6 +12,7 @@ require_relative "trakstar/api/reviews"
 require_relative "trakstar/api/evaluations"
 require_relative "trakstar/api/messages"
 require_relative "trakstar/api/notes"
+require_relative "trakstar/api/todos"
 
 module Trakstar
   class Error < StandardError; end
@@ -55,20 +56,45 @@ module Trakstar
     Api::Reviews.all(candidate_id)
   end
 
-  def self.evaluations(candidate_id)
-    Api::Evaluations.all(candidate_id)
+  def self.review(id)
+    Api::Reviews.find(id)
   end
 
-  def self.evaluation(id)
-    Api::Evaluations.find(id)
+  def self.evaluations(candidate_id = nil, interview_id: nil)
+    Api::Evaluations.all(candidate_id, interview_id: interview_id)
   end
 
-  def self.messages(candidate_id)
+  def self.evaluation(candidate_id:, interview_id:)
+    Api::Evaluations.find(candidate_id: candidate_id, interview_id: interview_id)
+  end
+
+  def self.messages(candidate_id = nil)
     Api::Messages.all(candidate_id)
   end
 
-  def self.notes(candidate_id)
+  # Returns every message in the conversation thread, not a single Message.
+  def self.message(id)
+    Api::Messages.find(id)
+  end
+
+  def self.notes(candidate_id = nil)
     Api::Notes.all(candidate_id)
+  end
+
+  def self.note(id)
+    Api::Notes.find(id)
+  end
+
+  def self.todos(candidate_id = nil)
+    Api::Todos.all(candidate_id)
+  end
+
+  def self.todo(id)
+    Api::Todos.find(id)
+  end
+
+  def self.create_opening(attributes)
+    Api::Openings.create(attributes)
   end
 
   def self.create_candidate(attributes)

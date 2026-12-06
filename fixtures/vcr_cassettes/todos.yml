@@ -1,0 +1,76 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.recruiterbox.com/v2/todos/?limit=100&offset=0
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+      Host:
+      - api.recruiterbox.com
+      Authorization:
+      - Basic <REDACTED>
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Sun, 06 Dec 2026 01:43:52 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Server:
+      - nginx
+      Vary:
+      - Accept-Encoding
+      X-Frame-Options:
+      - SAMEORIGIN
+    body:
+      encoding: UTF-8
+      string: '{"meta":{"offset":0,"limit":100,"total":5},"objects":[{"id":407053,"candidate":{"id":22325937},"assigned_to":[{"name":"Prof.
+        Clair Bergnaum","email":"garland@bahringer.name"}],"is_private":false,"messages":[{"id":25301830,"sender":{"name":"Heath
+        Tremblay","email":"marva@hickle-larkin.biz"},"subject":"Modi exercitationem
+        eum et.","body":"Quae ea vitae porro.","date":9697743537},{"id":25390727,"sender":{"name":"Fr.
+        Cletus Turcotte","email":"elden@lang.co"},"subject":"Et ea fugit pariatur.","body":"Est
+        et pariatur nihil.","date":6329176465}],"is_done":true},{"id":454409,"candidate":{"id":23854480},"assigned_to":[{"name":"Cicely
+        Shields","email":"chanda@kerluke.co"}],"is_private":false,"messages":[{"id":27969521,"sender":{"name":"Mervin
+        Volkman","email":"rayford@bosco.name"},"subject":"Natus possimus vel suscipit.","body":"Fuga
+        sed cumque magni.","date":5074270475},{"id":28029335,"sender":{"name":"Buck
+        Bartell","email":"perry_jakubowski@lueilwitz-hilll.io"},"subject":"Sit exercitationem
+        eaque et.","body":"Ut animi deleniti qui.","date":3065240625},{"id":28029340,"sender":{"name":"Gennie
+        Klein","email":"iva@bayer-smitham.name"},"subject":"Perferendis exercitationem
+        quasi voluptates.","body":"Est porro itaque et.","date":6978229912}],"is_done":false},{"id":454410,"candidate":{"id":24136750},"assigned_to":[{"name":"Amb.
+        Dewitt Schulist","email":"margherita@legros.net"}],"is_private":true,"messages":[{"id":27969537,"sender":{"name":"Adrianne
+        Grady","email":"melania@lebsack.net"},"subject":"Aut et omnis dolorem.","body":"Cumque
+        distinctio veniam quia.","date":8041126696},{"id":28029336,"sender":{"name":"Gigi
+        Connelly DDS","email":"hiram@ebert-kuvalis.co"},"subject":"Et maxime neque
+        consequatur.","body":"Ratione architecto est laboriosam.","date":4641130211},{"id":36678754,"sender":{"name":"Florencia
+        Ebert","email":"coleman@mckenzie.com"},"subject":"Commodi qui quis sit.","body":"Tenetur
+        dolor sit omnis.","date":9064670110},{"id":43965185,"sender":{"name":"Mr.
+        Stephan Torp","email":"dan_senger@borer.org"},"subject":"Quos et accusamus
+        amet.","body":"Et eaque vitae commodi.","date":1451377530}],"is_done":true},{"id":673433,"candidate":{"id":35912875},"assigned_to":[{"name":"Ricardo
+        Zboncak Ret.","email":"elaine@swaniawski.net"}],"is_private":false,"messages":[{"id":46202848,"sender":{"name":"Shanelle
+        Roberts","email":"eliseo_hartmann@steuber.info"},"subject":"Doloremque voluptatem
+        quas corporis.","body":"Quos veniam architecto nisi.","date":2124308904},{"id":46209432,"sender":{"name":"Lazaro
+        Harris","email":"emory_barrows@krajcik.org"},"subject":"Et eaque eius quisquam.","body":"Dolorem
+        id illo omnis.","date":1992824625}],"is_done":true},{"id":696993,"candidate":{"id":37626622},"assigned_to":[{"name":"Isis
+        Bergstrom","email":"layla@huels.net"}],"is_private":true,"messages":[{"id":48901758,"sender":{"name":"Chet
+        Heidenreich","email":"jesse.heller@pacocha.net"},"subject":"Non eveniet exercitationem
+        doloremque.","body":"Consequatur harum omnis rem.","date":6087392564},{"id":48905684,"sender":{"name":"Wai
+        Treutel","email":"jordon_frami@metz-senger.net"},"subject":"Aut harum molestias
+        qui.","body":"Totam quos odit soluta.","date":4195302268},{"id":48941239,"sender":{"name":"Joan
+        Wehner","email":"signe.jacobs@ruecker.biz"},"subject":"Accusantium et odio
+        iusto.","body":"Vel ut maiores omnis.","date":5708743449}],"is_done":true}]}'
+  recorded_at: Sun, 06 Dec 2026 01:43:51 GMT
+recorded_with: VCR 6.2.0

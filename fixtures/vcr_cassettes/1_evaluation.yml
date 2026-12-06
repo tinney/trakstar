@@ -1,0 +1,63 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.recruiterbox.com/v2/evaluations/?candidate_id=72164326&interview_id=4563377&limit=100&offset=0
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+      Host:
+      - api.recruiterbox.com
+      Authorization:
+      - Basic <REDACTED>
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Sun, 06 Dec 2026 01:44:12 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Server:
+      - nginx
+      Vary:
+      - Accept-Encoding
+      X-Frame-Options:
+      - SAMEORIGIN
+    body:
+      encoding: UTF-8
+      string: '{"meta":{"offset":0,"limit":100,"total":1},"objects":[{"feedback":[{"evaluation_criteria":"sit","rating":null,"body":"Et
+        reiciendis et nostrum.","attachments":[],"submitted_by":{"id":267542,"name":"Jasper
+        Reilly CPA","email":"vonnie.hermann@emmerich.name"},"date_submitted":3172094540,"is_locked":false},{"evaluation_criteria":"voluptas","rating":null,"body":"Saepe
+        ipsa voluptatum laborum.","attachments":[],"submitted_by":{"id":267542,"name":"Fredricka
+        Murphy","email":"quinton_kunze@green.io"},"date_submitted":8211783160,"is_locked":false},{"evaluation_criteria":"consectetur","rating":null,"body":"Vel
+        aperiam rerum nulla.","attachments":[],"submitted_by":{"id":267542,"name":"Lenita
+        VonRueden","email":"milagros_adams@von.com"},"date_submitted":5208356999,"is_locked":false},{"evaluation_criteria":"expedita","rating":null,"body":"Tempore
+        officia ut cupiditate.","attachments":[],"submitted_by":{"id":267542,"name":"Haydee
+        Kilback","email":"hoa@steuber-barton.io"},"date_submitted":7242118824,"is_locked":false},{"evaluation_criteria":"nostrum","rating":null,"body":"Vel
+        error quis repudiandae.","attachments":[],"submitted_by":{"id":267542,"name":"Hilario
+        Bernier","email":"rick.nicolas@maggio.org"},"date_submitted":6898520240,"is_locked":false},{"evaluation_criteria":"dolores","rating":null,"body":"Repudiandae
+        deserunt et omnis.","attachments":[],"submitted_by":{"id":267542,"name":"Luana
+        Boyle","email":"jamila_hermiston@mraz.info"},"date_submitted":6486973898,"is_locked":false},{"evaluation_criteria":"quia","rating":null,"body":"Nostrum
+        tempora consectetur ut.","attachments":[],"submitted_by":{"id":267542,"name":"Tad
+        Adams","email":"nathanael.wintheiser@parker.net"},"date_submitted":2657622552,"is_locked":false},{"evaluation_criteria":"sapiente","rating":null,"body":"Nulla
+        in placeat eos.","attachments":[],"submitted_by":{"id":267542,"name":"Msgr.
+        Matthew Konopelski","email":"lindsy@mohr-bernier.info"},"date_submitted":5984396357,"is_locked":false},{"evaluation_criteria":"illum","rating":null,"body":"Neque
+        sunt maiores quod.","attachments":[],"submitted_by":{"id":267542,"name":"Steve
+        Weissnat","email":"lashawna@douglas.org"},"date_submitted":3475741609,"is_locked":false},{"evaluation_criteria":"et","rating":0,"body":"Expedita
+        ut neque error.","attachments":[],"submitted_by":{"id":267542,"name":"Gisela
+        Ankunding","email":"lorina@abbott.co"},"date_submitted":9798051717,"is_locked":false}],"stage_id":5359139,"stage_name":"eum","opening_id":607626,"opening_name":"voluptatem","interview_id":4563377,"candidate_id":72164326}]}'
+  recorded_at: Sun, 06 Dec 2026 01:44:12 GMT
+recorded_with: VCR 6.2.0

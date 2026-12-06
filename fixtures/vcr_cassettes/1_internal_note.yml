@@ -1,0 +1,45 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.recruiterbox.com/v2/internal_notes/87441604
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+      Host:
+      - api.recruiterbox.com
+      Authorization:
+      - Basic <REDACTED>
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Sun, 06 Dec 2026 01:44:01 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Server:
+      - nginx
+      Vary:
+      - Accept-Encoding
+      X-Frame-Options:
+      - SAMEORIGIN
+    body:
+      encoding: UTF-8
+      string: '{"id":87441604,"candidate":{"id":72141285},"recipients":[{"name":"Micah
+        McGlynn","email":"lyndon@bogan.name"},{"name":"Ali Barton","email":"crystle.spinka@pacocha.co"}],"is_private":false,"messages":[{"id":102288319,"sender":{"name":"Jamel
+        Romaguera","email":"elmo@schultz.io"},"body":"Illo tenetur sunt repellat.","date":9523398767,"attachments":[]}]}'
+  recorded_at: Sun, 06 Dec 2026 01:44:01 GMT
+recorded_with: VCR 6.2.0

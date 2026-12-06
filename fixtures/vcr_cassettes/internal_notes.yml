@@ -1,0 +1,45 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.recruiterbox.com/v2/internal_notes/?candidate_id=72141285&limit=100&offset=0
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+      Host:
+      - api.recruiterbox.com
+      Authorization:
+      - Basic <REDACTED>
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Sun, 06 Dec 2026 01:44:03 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Server:
+      - nginx
+      Vary:
+      - Accept-Encoding
+      X-Frame-Options:
+      - SAMEORIGIN
+    body:
+      encoding: UTF-8
+      string: '{"meta":{"offset":0,"limit":100,"total":1},"objects":[{"id":87441604,"candidate":{"id":72141285},"recipients":[{"name":"Abbie
+        Murphy","email":"karima@hyatt-wolff.net"},{"name":"Shawnta Lakin Jr.","email":"debby.walsh@olson.co"}],"is_private":true,"messages":[{"id":102288319,"sender":{"name":"Melynda
+        Purdy MD","email":"federico@bayer.biz"},"body":"Saepe ullam nam et.","date":7558421145}]}]}'
+  recorded_at: Sun, 06 Dec 2026 01:44:03 GMT
+recorded_with: VCR 6.2.0

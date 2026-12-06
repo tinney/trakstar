@@ -14,6 +14,9 @@ module Trakstar
 
       def sync_model
         return if @synced
+        # Models built from a response with no id (POST /openings can answer
+        # with an empty body) have nothing to sync against.
+        return if sync.nil?
         sync.call
         @synced = true
       end

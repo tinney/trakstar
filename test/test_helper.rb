@@ -16,5 +16,11 @@ VCR.configure do |config|
 
   config.before_record do |i|
     i.response.body = VcrDataFilter.filter_body(i.response.body)
+
+    # Keep the API token out of committed fixtures. VCR matches on method and
+    # URI by default, so a redacted header still replays.
+    if i.request.headers.key?("Authorization")
+      i.request.headers["Authorization"] = ["Basic <REDACTED>"]
+    end
   end
 end
